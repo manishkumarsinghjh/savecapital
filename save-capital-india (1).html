@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save Capital India – Best Trading Class In Ranchi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #8a6f2e;
+    --bg: #080a0f;
+    --bg2: #0d1118;
+    --bg3: #121820;
+    --surface: #161d28;
+    --surface2: #1c2535;
+    --text: #e8e2d6;
+    --text-dim: #8a8a8a;
+    --text-muted: #4a5060;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --border: rgba(201,168,76,0.15);
+    --fixed-header-offset: 150px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--fixed-header-offset);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* LIVE MARKET TICKER */
+  .ticker-wrap {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 46px;
+    z-index: 1000;
+    overflow: hidden;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .ticker-wrap .tradingview-widget-container,
+  .ticker-wrap .tradingview-widget-container__widget {
+    width: 100%;
+    height: 46px;
+  }
+  .ticker-wrap .tradingview-widget-container {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .ticker-wrap iframe {
+    height: 46px !important;
+    width: 100% !important;
+    display: block;
+  }
+  .ticker-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 0 24px;
+    white-space: nowrap;
+    overflow: hidden;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
+    transition: opacity 0.25s ease;
+  }
+  .ticker-fallback strong { color: var(--gold); font-weight: 500; }
+  .ticker-wrap[data-widget-ready="true"] .ticker-fallback {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 46px;
+    width: 100%;
+    z-index: 1001;
+    padding: 18px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 36px;
+    height: 36px;
+    position: relative;
+  }
+  .nav-logo-mark svg { width: 100%; height: 100%; }
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .nav-logo-text .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-logo-text .tagline {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 9px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--bg);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 240px 60px 120px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 15% 80%, rgba(46,204,113,0.04) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-chart {
+    position: absolute;
+    right: 60px;
+    bottom: 60px;
+    width: 500px;
+    opacity: 0.18;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 740px;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 92px);
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.35s forwards;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-dim);
+    max-width: 500px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.65s forwards;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    padding: 14px 34px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 12px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-secondary {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--gold); }
+  .btn-secondary::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+  .btn-secondary:hover::after { transform: translateX(4px); }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    opacity: 0;
+    animation: fadeLeft 0.9s 0.8s forwards;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 22px 28px;
+    width: 220px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .stat-card:hover { border-color: rgba(201,168,76,0.4); }
+  .stat-card:hover::before { opacity: 1; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(24px) translateY(-50%); }
+    to { opacity: 1; transform: translateX(0) translateY(-50%); }
+  }
+
+  /* MARQUEE DIVIDER */
+  .marquee-bar {
+    background: var(--gold);
+    overflow: hidden;
+    height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  .marquee-inner {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+    gap: 0;
+  }
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bg);
+    padding: 0 28px;
+    opacity: 0.85;
+  }
+  .marquee-dot {
+    color: var(--bg);
+    opacity: 0.4;
+    padding: 0 4px;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 120px 60px;
+    scroll-margin-top: var(--fixed-header-offset);
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-sub {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-dim);
+    max-width: 520px;
+  }
+
+  /* ABOUT */
+  .about { background: var(--bg2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    margin-top: 70px;
+  }
+  .about-visual {
+    position: relative;
+    height: 440px;
+  }
+  .about-img-frame {
+    position: absolute;
+    inset: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .candle-chart { width: 100%; height: 100%; padding: 24px; }
+  .about-accent {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    width: 140px;
+    height: 140px;
+    background: var(--gold);
+    opacity: 0.08;
+  }
+  .about-quote {
+    margin-top: 36px;
+    padding: 28px 32px;
+    border-left: 2px solid var(--gold);
+    background: var(--surface);
+  }
+  .about-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .about-quote cite {
+    display: block;
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-style: normal;
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .pillar {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .pillar:hover {
+    border-color: rgba(201,168,76,0.35);
+    transform: translateY(-3px);
+  }
+  .pillar-icon { font-size: 22px; margin-bottom: 10px; }
+  .pillar-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .pillar-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  /* PROGRAMS */
+  .programs { background: var(--bg); }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 70px;
+    background: var(--border);
+  }
+  .program-card {
+    background: var(--bg);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .program-card:hover { background: var(--surface); }
+  .program-card-large { grid-column: span 2; }
+  .program-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 600;
+    color: var(--gold);
+    opacity: 0.07;
+    line-height: 1;
+  }
+  .program-tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+    padding: 4px 10px;
+    margin-bottom: 20px;
+  }
+  .program-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .program-desc {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text-dim);
+    margin-bottom: 28px;
+  }
+  .program-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 24px;
+    list-style: none;
+    margin: 0 0 28px;
+  }
+  .program-list li,
+  .program-points li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+  .program-list li::before,
+  .program-points li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+  }
+  .program-points {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+    margin: 0 0 28px;
+  }
+  .program-contact {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: var(--gold-light);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .program-note {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .program-meta {
+    display: flex;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .program-meta-item { font-size: 11px; color: var(--text-muted); }
+  .program-meta-item strong { display: block; font-size: 13px; color: var(--gold-light); font-weight: 500; }
+  .program-arrow {
+    position: absolute;
+    bottom: 36px;
+    right: 36px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 16px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s;
+  }
+  .program-card:hover .program-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* RESULTS / TRACK RECORD */
+  .results {
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+  .results-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 80% at 80% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+  .results-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    position: relative;
+  }
+  .results-numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+  }
+  .result-cell {
+    background: var(--bg2);
+    padding: 40px 32px;
+    text-align: center;
+  }
+  .result-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .result-big span { font-size: 28px; }
+  .result-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+  .results-right { padding-top: 20px; }
+  .result-bar-group { margin-bottom: 28px; }
+  .result-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 8px;
+    color: var(--text-dim);
+    letter-spacing: 0.04em;
+  }
+  .result-bar-label span { color: var(--gold); font-family: 'DM Mono', monospace; }
+  .result-bar-track {
+    height: 3px;
+    background: var(--surface2);
+    position: relative;
+  }
+  .result-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    position: relative;
+    animation: barFill 1.5s 0.5s both;
+  }
+  @keyframes barFill {
+    from { width: 0 !important; }
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--bg2); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    margin-top: 70px;
+  }
+  .testi-card {
+    background: var(--bg2);
+    padding: 44px 36px;
+    transition: background 0.3s;
+  }
+  .testi-card:hover { background: var(--surface); }
+  .testi-stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 20px;
+  }
+  .testi-stars span { color: var(--gold); font-size: 13px; }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .testi-avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .testi-role { font-size: 11px; color: var(--text-muted); margin-top: 2px; letter-spacing: 0.04em; }
+
+  .reviews-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .reviews-carousel {
+    margin-top: 34px;
+    position: relative;
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .reviews-track {
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding: 18px 16px 28px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0;
+    mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+  }
+  .reviews-track::-webkit-scrollbar { height: 10px; }
+  .reviews-track::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.18); border-radius: 999px; }
+  .reviews-track::-webkit-scrollbar-track { background: rgba(201,168,76,0.06); border-radius: 999px; }
+
+  .reviews-nav {
+    position: absolute;
+    top: 0;
+    right: 10px;
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+  }
+  .reviews-nav button {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid rgba(201,168,76,0.26);
+    background: rgba(22,29,40,0.70);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    backdrop-filter: blur(14px);
+  }
+  .reviews-nav button:hover {
+    transform: translateY(-1px);
+    border-color: rgba(201,168,76,0.42);
+    background: rgba(22,29,40,0.86);
+  }
+  .reviews-nav button:active { transform: translateY(0); }
+  .reviews-nav button:focus-visible { outline: 2px solid rgba(255,255,255,0.9); outline-offset: 3px; }
+
+  .review-item { margin: 0; }
+  .review-item {
+    flex: 0 0 330px;
+    scroll-snap-align: start;
+  }
+  .review-item + .review-item { margin-left: -140px; }
+  .review-card {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.22);
+    aspect-ratio: 4 / 5;
+    animation: reviewFloat 7.2s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s, filter 0.25s;
+    will-change: transform;
+  }
+  .review-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 55% at 35% 25%, rgba(201,168,76,0.10) 0%, transparent 60%);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  .review-card img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    padding: 14px;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.24));
+  }
+  .review-card a {
+    width: 100%;
+    height: 100%;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  .review-item:hover .review-card {
+    animation-play-state: paused;
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 22px 54px rgba(0,0,0,0.34);
+    border-color: rgba(201,168,76,0.28);
+    filter: saturate(1.05);
+  }
+  .review-item:hover { z-index: 6; }
+  @keyframes reviewFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+  }
+
+  /* SOCIAL */
+  .social { background: var(--bg); }
+  .social-split {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 26px;
+    align-items: start;
+  }
+  .social-panel {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(22,29,40,0.42);
+    overflow: hidden;
+  }
+  .social-panel-head {
+    padding: 18px 18px 14px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 1px solid rgba(201,168,76,0.10);
+  }
+  .social-panel-head h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: 0.02em;
+  }
+  .social-panel-head a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-panel-head a:hover { color: var(--gold); border-bottom-color: rgba(201,168,76,0.40); }
+
+  .ig-reels-carousel { position: relative; }
+  .ig-reels-nav {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+  }
+  .ig-reels-nav button {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid rgba(201,168,76,0.26);
+    background: rgba(22,29,40,0.70);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    backdrop-filter: blur(14px);
+  }
+  .ig-reels-nav button:hover {
+    transform: translateY(-1px);
+    border-color: rgba(201,168,76,0.42);
+    background: rgba(22,29,40,0.86);
+  }
+  .ig-reels-nav button:active { transform: translateY(0); }
+  .ig-reels-nav button:focus-visible { outline: 2px solid rgba(255,255,255,0.9); outline-offset: 3px; }
+
+  .ig-reels-track {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding: 16px 16px 24px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+  }
+  .ig-reels-track::-webkit-scrollbar { height: 10px; }
+  .ig-reels-track::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.18); border-radius: 999px; }
+  .ig-reels-track::-webkit-scrollbar-track { background: rgba(201,168,76,0.06); border-radius: 999px; }
+
+  .ig-reel-item { margin: 0; flex: 0 0 270px; scroll-snap-align: start; }
+  .ig-reel-item + .ig-reel-item { margin-left: -110px; }
+  .ig-reel-card {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.18);
+    aspect-ratio: 9 / 16;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(245,133,41,0.25), transparent 55%),
+      radial-gradient(circle at 70% 10%, rgba(221,42,123,0.25), transparent 55%),
+      radial-gradient(circle at 20% 90%, rgba(129,52,175,0.22), transparent 55%),
+      radial-gradient(circle at 85% 85%, rgba(81,91,212,0.22), transparent 55%),
+      rgba(22,29,40,0.65);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.20);
+    animation: reviewFloat 7.8s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s, filter 0.25s;
+    will-change: transform;
+  }
+  .ig-reel-card iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: transparent;
+  }
+  .ig-reel-open {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 9px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(8,10,15,0.72);
+    color: rgba(232,226,214,0.95);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    backdrop-filter: blur(14px);
+    transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  }
+  .ig-reel-open:hover {
+    transform: translateY(-1px);
+    background: rgba(8,10,15,0.85);
+    border-color: rgba(201,168,76,0.35);
+  }
+  .ig-reel-item:hover .ig-reel-card {
+    animation-play-state: paused;
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 22px 54px rgba(0,0,0,0.32);
+    border-color: rgba(255,255,255,0.22);
+    filter: saturate(1.08);
+    z-index: 6;
+  }
+  .ig-reel-item:hover { z-index: 6; }
+
+  .yt-wrap { padding: 16px; }
+  .yt-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .yt-frame {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.18);
+    background: var(--bg);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.20);
+  }
+  .yt-frame iframe {
+    width: 100%;
+    height: 240px;
+    border: 0;
+    display: block;
+  }
+  @media (min-width: 1025px) { .yt-grid { grid-template-columns: 1fr 1fr; } }
+  .yt-sub {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .map-embed {
+    margin-top: 40px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.22);
+    background: var(--bg);
+  }
+  .map-embed iframe {
+    width: 100%;
+    height: 420px;
+    border: 0;
+    display: block;
+  }
+
+  /* MENTORS */
+  .mentors { background: var(--bg); }
+  .mentors-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 70px;
+    max-width: 980px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .mentor-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 44px 34px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 26px;
+    align-items: center;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .mentor-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+    border-color: rgba(201,168,76,0.28);
+  }
+  .mentor-avatar {
+    width: 220px;
+    height: 300px;
+    padding: 10px;
+    background:
+      radial-gradient(ellipse 90% 70% at 40% 30%, rgba(201,168,76,0.14) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 60% at 70% 80%, rgba(46,204,113,0.08) 0%, transparent 60%),
+      var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--gold);
+    transition: border-color 0.3s;
+  }
+  .mentor-avatar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+  .mentor-card:hover .mentor-avatar { border-color: var(--gold); }
+  .mentor-body { min-width: 0; }
+  .mentor-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .mentor-title { font-size: 11px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .mentor-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mentor-badges span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.16);
+  }
+  .mentor-exp { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--surface);
+    text-align: center;
+    padding: 120px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+  .cta-section .section-label { justify-content: center; }
+  .cta-section .section-title { max-width: 600px; margin: 0 auto 20px; }
+
+  .whatsapp-float {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1100;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: #25d366;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .whatsapp-float:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+  }
+  .whatsapp-float:focus-visible {
+    outline: 2px solid rgba(255,255,255,0.9);
+    outline-offset: 4px;
+  }
+  .whatsapp-float svg {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+  }
+  .whatsapp-float .wa-tooltip {
+    position: absolute;
+    right: 72px;
+    bottom: 50%;
+    transform: translateY(50%) translateX(8px);
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(22,29,40,0.96);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .whatsapp-float .wa-tooltip::after {
+    content: '';
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 7px solid transparent;
+    border-left-color: rgba(22,29,40,0.96);
+  }
+  .whatsapp-float:hover .wa-tooltip {
+    opacity: 1;
+    transform: translateY(50%) translateX(0);
+  }
+  @media (hover: none) {
+    .whatsapp-float .wa-tooltip { display: none; }
+  }
+  .cta-section .section-sub { margin: 0 auto 48px; text-align: center; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; position: relative; }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 60px 60px 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin-top: 16px;
+    max-width: 260px;
+  }
+  .footer-col h4 {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--text); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 1024px) {
+    nav { padding: 16px 24px; }
+    .hero { padding: 230px 24px 120px; }
+    .hero-stats { display: none; }
+    .hero-chart { display: none; }
+    section { padding: 80px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .programs-grid { grid-template-columns: 1fr; }
+    .program-card-large { grid-column: auto; }
+    .program-list { grid-template-columns: 1fr; }
+    .results-layout { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .reviews-nav { display: none; }
+    .review-item { flex-basis: 300px; }
+    .review-item + .review-item { margin-left: -120px; }
+    .social-split { grid-template-columns: 1fr; }
+    .ig-reels-nav { display: none; }
+    .yt-frame iframe { height: 240px; }
+    .mentors-grid { grid-template-columns: 1fr; }
+    .mentor-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    .mentor-body { text-align: center; }
+    .mentor-badges { justify-content: center; }
+    .mentor-avatar { width: 220px; height: 280px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 60px 24px 40px; }
+    .cta-section { padding: 80px 24px; }
+    .whatsapp-float {
+      right: 16px;
+      bottom: 16px;
+      width: 54px;
+      height: 54px;
+    }
+    .whatsapp-float .wa-tooltip { display: none; }
+  }
+  @media (max-width: 640px) {
+    .reviews-track { mask-image: none; }
+    .review-item { flex-basis: 280px; }
+    .review-item + .review-item { margin-left: -90px; }
+    .ig-reels-track { mask-image: none; }
+    .ig-reel-item { flex-basis: 250px; }
+    .ig-reel-item + .ig-reel-item { margin-left: -90px; }
+    .yt-frame iframe { height: 220px; }
+    .map-embed iframe { height: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LIVE MARKET TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-fallback" aria-hidden="true">
+    <span><strong>FOREX</strong> Live rates loading</span>
+    <span><strong>CRYPTO</strong> Live prices loading</span>
+    <span><strong>GOLD/OIL</strong> Powered by TradingView</span>
+  </div>
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+{
+  "symbols": [
+    {
+      "proName": "BSE:SENSEX",
+      "title": "SENSEX"
+    },
+    {
+      "proName": "FX_IDC:USDINR",
+      "title": "USD/INR"
+    },
+    {
+      "proName": "FX:EURUSD",
+      "title": "EUR/USD"
+    },
+    {
+      "proName": "FX:GBPUSD",
+      "title": "GBP/USD"
+    },
+    {
+      "proName": "FX:USDJPY",
+      "title": "USD/JPY"
+    },
+    {
+      "proName": "OANDA:XAUUSD",
+      "title": "GOLD"
+    },
+    {
+      "proName": "BINANCE:BTCUSDT",
+      "title": "BTC/USDT"
+    },
+    {
+      "proName": "BINANCE:ETHUSDT",
+      "title": "ETH/USDT"
+    },
+    {
+      "proName": "BINANCE:SOLUSDT",
+      "title": "SOL/USDT"
+    },
+    {
+      "proName": "TVC:USOIL",
+      "title": "CRUDE OIL"
+    }
+  ],
+  "showSymbolLogo": true,
+  "isTransparent": false,
+  "displayMode": "adaptive",
+  "colorTheme": "dark",
+  "locale": "en"
+}
+    </script>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo" aria-label="Go to top">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="20,2 38,34 2,34" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+        <line x1="20" y1="12" x2="20" y2="28" stroke="#c9a84c" stroke-width="1" opacity="0.5"/>
+        <circle cx="20" cy="20" r="3" fill="#c9a84c" opacity="0.8"/>
+        <line x1="12" y1="24" x2="28" y2="24" stroke="#c9a84c" stroke-width="0.8" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">
+      <span class="name">Save Capital India</span>
+      <span class="tagline">Trading Institute · Ranchi</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#mentors">Mentors</a></li>
+    <li><a href="#social">Social</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Enroll Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <svg class="hero-chart" viewBox="0 0 500 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polyline points="0,180 40,160 80,170 120,120 160,130 200,80 240,90 280,50 320,60 360,20 400,30 440,10 500,25" stroke="#c9a84c" stroke-width="2" fill="none"/>
+    <polyline points="0,180 40,160 80,170 120,120 160,130 200,80 240,90 280,50 320,60 360,20 400,30 440,10 500,25 500,200 0,200" fill="url(#chartGrad)" opacity="0.3"/>
+    <defs>
+      <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c9a84c"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Ranchi's Best Trading Class</div>
+    <h1 class="hero-h1">Master the <em>Art</em> of<br>Market Intelligence</h1>
+    <p class="hero-desc">From charts to capital — Save Capital India equips traders with the technical precision, psychological resilience, and live-market experience to trade with consistent edge.</p>
+    <div class="hero-actions">
+      <a href="#programs" class="btn-primary">Explore Programs</a>
+      <a href="#results" class="btn-secondary">View Track Record</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">2000<span style="font-size:18px">+</span></div>
+      <div class="stat-label">Students Trained</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">75%<span style="font-size:18px">%</span></div>
+      <div class="stat-label">Profit Rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">8.4<span style="font-size:18px">x</span></div>
+      <div class="stat-label">Avg. Portfolio Return</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">15</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-inner" id="marquee"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">Who We Are</div>
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-img-frame">
+        <svg class="candle-chart" viewBox="0 0 380 280" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="56" x2="380" y2="56" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+          <line x1="0" y1="112" x2="380" y2="112" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+          <line x1="0" y1="168" x2="380" y2="168" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+          <line x1="0" y1="224" x2="380" y2="224" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+          <polyline points="20,220 50,210 80,195 110,200 140,175 170,155 200,160 230,130 260,120 290,95 320,105 350,75 380,60" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <g opacity="0.85">
+            <line x1="30" y1="195" x2="30" y2="225" stroke="#2ecc71" stroke-width="1"/>
+            <rect x="25" y="200" width="10" height="18" fill="#2ecc71" opacity="0.8"/>
+            <line x1="60" y1="188" x2="60" y2="215" stroke="#2ecc71" stroke-width="1"/>
+            <rect x="55" y="193" width="10" height="15" fill="#2ecc71" opacity="0.8"/>
+            <line x1="90" y1="190" x2="90" y2="210" stroke="#e74c3c" stroke-width="1"/>
+            <rect x="85" y="192" width="10" height="12" fill="#e74c3c" opacity="0.8"/>
+            <line x1="120" y1="168" x2="120" y2="195" stroke="#2ecc71" stroke-width="1"/>
+            <rect x="115" y="172" width="10" height="16" fill="#2ecc71" opacity="0.8"/>
+            <line x1="150" y1="155" x2="150" y2="182" stroke="#2ecc71" stroke-width="1"/>
+            <rect x="145" y="158" width="10" height="18" fill="#2ecc71" opacity="0.8"/>
+            <line x1="180" y1="150" x2="180" y2="168" stroke="#e74c3c" stroke-width="1"/>
+            <rect x="175" y="151" width="10" height="12" fill="#e74c3c" opacity="0.8"/>
+            <line x1="210" y1="128" x2="210" y2="155" stroke="#2ecc71" stroke-width="1"/>
+            <rect x="205" y="132" width="10" height="17" fill="#2ecc71" opacity="0.8"/>
+            <line x1="240" y1="112" x2="240" y2="138" stroke="#2ecc71" stroke-width="1"/>
+            <rect x="235" y="116" width="10" height="16" fill="#2ecc71" opacity="0.8"/>
+            <line x1="270" y1="90" x2="270" y2="118" stroke="#e74c3c" stroke-width="1"/>
+            <rect x="265" y="92" width="10" height="14" fill="#e74c3c" opacity="0.8"/>
+            <line x1="300" y1="85" x2="300" y2="108" stroke="#2ecc71" stroke-width="1"/>
+            <rect x="295" y="88" width="10" height="14" fill="#2ecc71" opacity="0.8"/>
+            <line x1="330" y1="65" x2="330" y2="92" stroke="#2ecc71" stroke-width="1"/>
+            <rect x="325" y="68" width="10" height="18" fill="#2ecc71" opacity="0.8"/>
+            <line x1="360" y1="52" x2="360" y2="78" stroke="#2ecc71" stroke-width="1"/>
+            <rect x="355" y="55" width="10" height="16" fill="#2ecc71" opacity="0.8"/>
+          </g>
+          <text x="10" y="275" fill="rgba(201,168,76,0.5)" font-family="DM Mono,monospace" font-size="9">NIFTY 50 — 2024</text>
+          <text x="310" y="275" fill="rgba(46,204,113,0.7)" font-family="DM Mono,monospace" font-size="9">+34.8%</text>
+        </svg>
+      </div>
+      <div class="about-accent"></div>
+    </div>
+    <div class="reveal">
+      <div class="section-label">Our Philosophy</div>
+      <h2 class="section-title">Trading is a <em>discipline,</em><br>not a gamble.</h2>
+      <p class="section-sub">Founded with a single conviction: that consistent profitability in markets is a learnable skill. Save Capital India's methodology fuses technical analysis, risk architecture, and trader psychology into a complete system — right here in Ranchi.</p>
+      <div class="about-quote">
+        <p>"The market rewards preparation. We build traders who are always prepared."</p>
+        <cite>— Rajiv Sharma, Founder &amp; Head Mentor</cite>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">📊</div>
+          <div class="pillar-title">Technical Precision</div>
+          <div class="pillar-desc">Price action, volume, multi-timeframe confluence</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🧠</div>
+          <div class="pillar-title">Trader Psychology</div>
+          <div class="pillar-desc">Discipline, emotional control, decision frameworks</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🛡️</div>
+          <div class="pillar-title">Risk Architecture</div>
+          <div class="pillar-desc">Position sizing, drawdown control, capital protection</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📈</div>
+          <div class="pillar-title">Live Market Labs</div>
+          <div class="pillar-desc">Real trades, paper and live accounts, market hours practice</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title reveal">Our Courses <em>Basic to Advanced Level</em></h2>
+  <p class="section-sub reveal">Complete market training across stocks, forex, commodities, and crypto with live trading sessions, theory classes, and one year of support.</p>
+  <div class="programs-grid reveal">
+    <div class="program-card program-card-large" data-num="01">
+      <div class="program-tag">NSE / BSE / MCX</div>
+      <h3 class="program-title">Stock Market Trading</h3>
+      <ul class="program-list">
+        <li>Intraday / BTST / STBT</li>
+        <li>Futures &amp; Options (F&amp;O)</li>
+        <li>Options Buying &amp; Selling</li>
+        <li>Equity &amp; Index Hedging</li>
+        <li>Directional &amp; Non-Directional Strategies</li>
+        <li>Swing Trading / Scalping</li>
+        <li>Zero to Hero Strategies</li>
+        <li>Support &amp; Resistance</li>
+        <li>Advanced Price Action</li>
+        <li>SMC / FVG / Order Block Concepts</li>
+        <li>Candlestick Patterns</li>
+        <li>Chart Patterns &amp; Trading Psychology</li>
+        <li>Risk &amp; Money Management</li>
+        <li>Equity / Stocks / Mutual Funds</li>
+        <li>Leading Indicators</li>
+        <li>Technical &amp; Fundamental Analysis</li>
+      </ul>
+      <div class="program-meta">
+        <div class="program-meta-item"><strong>Basic to Advanced</strong>Level</div>
+        <div class="program-meta-item"><strong>Live + Theory</strong>Training</div>
+        <div class="program-meta-item"><strong>1 Year</strong>Support</div>
+      </div>
+      <div class="program-arrow">→</div>
+    </div>
+    <div class="program-card" data-num="02">
+      <div class="program-tag">Currency Market</div>
+      <h3 class="program-title">Forex Trading</h3>
+      <p class="program-desc">Complete Forex market training from basic to advanced level, built for students who want to understand global currency movement and trading setups.</p>
+      <div class="program-meta">
+        <div class="program-meta-item"><strong>Basic to Advanced</strong>Level</div>
+        <div class="program-meta-item"><strong>Live + Theory</strong>Mode</div>
+        <div class="program-meta-item"><strong>1 Year</strong>Support</div>
+      </div>
+      <div class="program-arrow">→</div>
+    </div>
+    <div class="program-card" data-num="03">
+      <div class="program-tag">Commodity Market</div>
+      <h3 class="program-title">MCX Trading</h3>
+      <p class="program-desc">Learn the complete commodity market with practical sessions for understanding commodity price action, risk, and trade planning.</p>
+      <div class="program-meta">
+        <div class="program-meta-item"><strong>Complete</strong>Commodity Training</div>
+        <div class="program-meta-item"><strong>Live + Theory</strong>Mode</div>
+        <div class="program-meta-item"><strong>1 Year</strong>Support</div>
+      </div>
+      <div class="program-arrow">→</div>
+    </div>
+    <div class="program-card" data-num="04">
+      <div class="program-tag">Digital Assets</div>
+      <h3 class="program-title">Crypto Trading</h3>
+      <p class="program-desc">Full cryptocurrency market training covering market basics, trading concepts, and structured crypto trading practice.</p>
+      <div class="program-meta">
+        <div class="program-meta-item"><strong>Full</strong>Crypto Training</div>
+        <div class="program-meta-item"><strong>Basic to Advanced</strong>Level</div>
+        <div class="program-meta-item"><strong>1 Year</strong>Support</div>
+      </div>
+      <div class="program-arrow">→</div>
+    </div>
+    <div class="program-card" data-num="05">
+      <div class="program-tag">Course Benefits</div>
+      <h3 class="program-title">What You Get</h3>
+      <ul class="program-points">
+        <li>Study material with PDF notes and books</li>
+        <li>Live trading plus theory sessions</li>
+        <li>1 year trading support</li>
+      </ul>
+      <div class="program-meta">
+        <div class="program-meta-item"><strong>24x7</strong>Trading Assistance</div>
+        <div class="program-meta-item"><strong>PDF</strong>Notes &amp; Books</div>
+      </div>
+      <div class="program-arrow">→</div>
+    </div>
+    <div class="program-card" data-num="06">
+      <div class="program-tag">Course Details</div>
+      <h3 class="program-title">Batch Schedule</h3>
+      <ul class="program-points">
+        <li>Duration: 2 months live plus theory</li>
+        <li>Classes: Monday to Friday</li>
+        <li>Daily duration: 1.5 hours</li>
+        <li>Flexible batches from morning to evening</li>
+      </ul>
+      <div class="program-meta">
+        <div class="program-meta-item"><strong>2 Months</strong>Duration</div>
+        <div class="program-meta-item"><strong>Mon - Fri</strong>Classes</div>
+      </div>
+      <div class="program-arrow">→</div>
+    </div>
+    <div class="program-card program-card-large" data-num="07">
+      <div class="program-tag">Admissions Open</div>
+      <h3 class="program-title">August Batch Ongoing</h3>
+      <div class="program-contact">Call 9031870784</div>
+      <div class="program-note">Call now to reserve your seat</div>
+      <p class="program-desc">3rd Floor, ARK Complex, Beside Lalpur Thana, Lalpur, Ranchi.</p>
+      <div class="program-meta">
+        <div class="program-meta-item"><strong>Ranchi</strong>Classroom</div>
+        <div class="program-meta-item"><strong>Morning to Evening</strong>Flexible Batches</div>
+      </div>
+      <div class="program-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="results">
+  <div class="results-bg"></div>
+  <div class="reveal">
+    <div class="section-label">Track Record</div>
+    <h2 class="section-title">Numbers that <em>speak</em></h2>
+    <p class="section-sub">Our students' performance across markets. These are real outcomes from real traders who trained at Save Capital India, Ranchi.</p>
+  </div>
+  <div class="results-layout" style="margin-top:70px">
+    <div class="results-numbers reveal">
+      <div class="result-cell">
+        <div class="result-big">2000+</div>
+        <div class="result-label">Students Trained</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-big">75<span>%</span></div>
+        <div class="result-label">Profit Rate</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-big">₹10.2<span>Lakh</span></div>
+        <div class="result-label">Student Capital Managed</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-big">15<span>yrs</span></div>
+        <div class="result-label">In Operation</div>
+      </div>
+    </div>
+    <div class="results-right reveal">
+      <div style="margin-bottom:40px">
+        <div class="section-label">Student Performance</div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; margin-bottom:8px; color:var(--text)">Profitable at 6 Months</h3>
+        <p style="font-size:13px; color:var(--text-muted)">Students actively trading after completing our programs</p>
+      </div>
+      <div class="result-bar-group">
+        <div class="result-bar-label">Equity Intraday <span>78%</span></div>
+        <div class="result-bar-track"><div class="result-bar-fill" style="width:78%"></div></div>
+      </div>
+      <div class="result-bar-group">
+        <div class="result-bar-label">Options Trading <span>71%</span></div>
+        <div class="result-bar-track"><div class="result-bar-fill" style="width:71%"></div></div>
+      </div>
+      <div class="result-bar-group">
+        <div class="result-bar-label">Swing Trading <span>84%</span></div>
+        <div class="result-bar-track"><div class="result-bar-fill" style="width:84%"></div></div>
+      </div>
+      <div class="result-bar-group">
+        <div class="result-bar-label">Algo / Systematic <span>68%</span></div>
+        <div class="result-bar-track"><div class="result-bar-fill" style="width:68%"></div></div>
+      </div>
+      <div class="result-bar-group">
+        <div class="result-bar-label">Long-term Investing <span>92%</span></div>
+        <div class="result-bar-track"><div class="result-bar-fill" style="width:92%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-label reveal">Google Reviews</div>
+  <h2 class="section-title reveal">What students say on <em>Google</em></h2>
+  <p class="section-sub reveal">Real feedback from Google reviews — a quick look at what students share after learning with us.</p>
+  <div class="reviews-actions reveal">
+    <a class="btn-primary" href="https://share.google/xm2MQCfH3ER3omKIG" target="_blank" rel="noopener">Read All Reviews</a>
+  </div>
+  <div class="reviews-carousel reveal" aria-label="Google review screenshots slider">
+    <div class="reviews-nav" aria-hidden="false">
+      <button type="button" id="reviewsPrev" aria-label="Previous reviews">←</button>
+      <button type="button" id="reviewsNext" aria-label="Next reviews">→</button>
+    </div>
+    <div class="reviews-track" id="reviewsTrack">
+      <figure class="review-item reveal"><div class="review-card" style="--delay:0.0s"><a href="assets/Screenshot 2026-04-16 000643.png" target="_blank" rel="noopener"><img src="assets/Screenshot 2026-04-16 000643.png" alt="Google review screenshot 1" loading="lazy"></a></div></figure>
+      <figure class="review-item reveal"><div class="review-card" style="--delay:0.6s"><a href="assets/Screenshot 2026-04-16 000649.png" target="_blank" rel="noopener"><img src="assets/Screenshot 2026-04-16 000649.png" alt="Google review screenshot 2" loading="lazy"></a></div></figure>
+      <figure class="review-item reveal"><div class="review-card" style="--delay:1.2s"><a href="assets/Screenshot 2026-04-16 000655.png" target="_blank" rel="noopener"><img src="assets/Screenshot 2026-04-16 000655.png" alt="Google review screenshot 3" loading="lazy"></a></div></figure>
+      <figure class="review-item reveal"><div class="review-card" style="--delay:0.3s"><a href="assets/Screenshot 2026-04-16 000701.png" target="_blank" rel="noopener"><img src="assets/Screenshot 2026-04-16 000701.png" alt="Google review screenshot 4" loading="lazy"></a></div></figure>
+      <figure class="review-item reveal"><div class="review-card" style="--delay:0.9s"><a href="assets/Screenshot 2026-04-16 000706.png" target="_blank" rel="noopener"><img src="assets/Screenshot 2026-04-16 000706.png" alt="Google review screenshot 5" loading="lazy"></a></div></figure>
+      <figure class="review-item reveal"><div class="review-card" style="--delay:1.5s"><a href="assets/Screenshot 2026-04-16 000726.png" target="_blank" rel="noopener"><img src="assets/Screenshot 2026-04-16 000726.png" alt="Google review screenshot 6" loading="lazy"></a></div></figure>
+      <figure class="review-item reveal"><div class="review-card" style="--delay:0.45s"><a href="assets/Screenshot 2026-04-16 000740.png" target="_blank" rel="noopener"><img src="assets/Screenshot 2026-04-16 000740.png" alt="Google review screenshot 7" loading="lazy"></a></div></figure>
+      <figure class="review-item reveal"><div class="review-card" style="--delay:1.05s"><a href="assets/Screenshot 2026-04-16 000749.png" target="_blank" rel="noopener"><img src="assets/Screenshot 2026-04-16 000749.png" alt="Google review screenshot 8" loading="lazy"></a></div></figure>
+      <figure class="review-item reveal"><div class="review-card" style="--delay:1.65s"><a href="assets/Screenshot 2026-04-16 000756.png" target="_blank" rel="noopener"><img src="assets/Screenshot 2026-04-16 000756.png" alt="Google review screenshot 9" loading="lazy"></a></div></figure>
+      <figure class="review-item reveal"><div class="review-card" style="--delay:0.75s"><a href="assets/Screenshot 2026-04-16 000803.png" target="_blank" rel="noopener"><img src="assets/Screenshot 2026-04-16 000803.png" alt="Google review screenshot 10" loading="lazy"></a></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- MENTORS -->
+<section class="mentors" id="mentors">
+  <div class="section-label reveal">Educator</div>
+  <h2 class="section-title reveal">Learn trading with<br><em>clarity</em> &amp; discipline</h2>
+  <p class="section-sub reveal">One dedicated mentor. Practical frameworks, risk-first habits, and consistent guidance—built for Indian markets.</p>
+  <div class="mentors-grid reveal">
+    <div class="mentor-card">
+      <div class="mentor-avatar">
+        <img src="assets/randhir-sharma.png" alt="Randhir Sharma" loading="lazy">
+      </div>
+      <div class="mentor-body">
+        <div class="mentor-name">Randhir Sharma</div>
+        <div class="mentor-title">Trading Educator · Mentor</div>
+        <div class="mentor-badges" aria-label="Mentor highlights">
+          <span>7+ Years Experience</span>
+          <span>2000+ Students Trained</span>
+          <span>Risk-First Approach</span>
+          <span>Price Action</span>
+          <span>Journaling Systems</span>
+        </div>
+        <p class="mentor-exp">Focused on building repeatable setups, position sizing discipline, and trader mindset. Sessions are hands-on with chart breakdowns, rules-based entries/exits, and a clear routine for intraday &amp; swing trading in Indian equities and index derivatives (Hindi + English).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="social" id="social">
+  <div class="section-label reveal">Social</div>
+  <h2 class="section-title reveal">Watch &amp; follow our<br><em>daily market</em> content</h2>
+  <p class="section-sub reveal">Instagram reels are shown as a compact slider to save space. Swipe (or use arrows) to browse.</p>
+
+  <div class="social-split reveal">
+    <div class="social-panel">
+      <div class="social-panel-head">
+        <h3>Instagram Reels</h3>
+        <a href="https://www.instagram.com/savecapitalindia01" target="_blank" rel="noopener">Open Instagram</a>
+      </div>
+      <div class="ig-reels-carousel" aria-label="Instagram reels slider">
+        <div class="ig-reels-nav" aria-hidden="false">
+          <button type="button" id="igPrev" aria-label="Previous reels">←</button>
+          <button type="button" id="igNext" aria-label="Next reels">→</button>
+        </div>
+        <div class="ig-reels-track" id="igReelsTrack">
+          <figure class="ig-reel-item reveal">
+            <div class="ig-reel-card" style="--delay:0.0s">
+              <iframe title="Instagram reel 1" src="https://www.instagram.com/reel/DVyKFUvlv1O/embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <a class="ig-reel-open" href="https://www.instagram.com/reel/DVyKFUvlv1O/" target="_blank" rel="noopener">Open Reel</a>
+            </div>
+          </figure>
+          <figure class="ig-reel-item reveal">
+            <div class="ig-reel-card" style="--delay:0.6s">
+              <iframe title="Instagram reel 2" src="https://www.instagram.com/reel/DWxv9fEjxtd/embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <a class="ig-reel-open" href="https://www.instagram.com/reel/DWxv9fEjxtd/" target="_blank" rel="noopener">Open Reel</a>
+            </div>
+          </figure>
+          <figure class="ig-reel-item reveal">
+            <div class="ig-reel-card" style="--delay:1.2s">
+              <iframe title="Instagram reel 3" src="https://www.instagram.com/reel/DWi42FzDEW9/embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <a class="ig-reel-open" href="https://www.instagram.com/reel/DWi42FzDEW9/" target="_blank" rel="noopener">Open Reel</a>
+            </div>
+          </figure>
+          <figure class="ig-reel-item reveal">
+            <div class="ig-reel-card" style="--delay:0.3s">
+              <iframe title="Instagram reel 4" src="https://www.instagram.com/reel/DScQpS4j8q0/embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <a class="ig-reel-open" href="https://www.instagram.com/reel/DScQpS4j8q0/" target="_blank" rel="noopener">Open Reel</a>
+            </div>
+          </figure>
+          <figure class="ig-reel-item reveal">
+            <div class="ig-reel-card" style="--delay:0.9s">
+              <iframe title="Instagram reel 5" src="https://www.instagram.com/reel/DSbW9mRGNxE/embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <a class="ig-reel-open" href="https://www.instagram.com/reel/DSbW9mRGNxE/" target="_blank" rel="noopener">Open Reel</a>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="social-panel">
+      <div class="social-panel-head">
+        <h3>YouTube Videos</h3>
+        <a href="https://youtube.com/@savecapitalindia6291" target="_blank" rel="noopener">Open YouTube</a>
+      </div>
+      <div class="yt-wrap">
+        <div class="yt-grid" aria-label="YouTube videos">
+          <div class="yt-frame">
+            <iframe title="YouTube video 1" src="https://www.youtube.com/embed/_DmJxB-EJXk?rel=0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="yt-frame">
+            <iframe title="YouTube live 1" src="https://www.youtube.com/embed/izXqIQ42vYM?rel=0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="yt-frame">
+            <iframe title="YouTube live 2" src="https://www.youtube.com/embed/FYUWLpoFvVA?rel=0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="yt-frame">
+            <iframe title="YouTube video 2" src="https://www.youtube.com/embed/yOEKzu6xf68?rel=0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-label reveal">Begin Your Journey</div>
+  <h2 class="section-title reveal">Ready to trade with <em>real edge?</em></h2>
+  <p class="section-sub reveal">Seats are limited per batch. Fill the enquiry form and our counsellors will reach out within 24 hours to help you choose the right program.</p>
+  <div class="cta-btns reveal">
+    <a href="tel:+919031870784" class="btn-primary" aria-label="Call to enroll at 9031870784">
+      <span aria-hidden="true">Call</span>
+      <span aria-hidden="true">9031870784</span>
+    </a>
+    <a href="https://www.instagram.com/savecapitalindia01" target="_blank" rel="noopener" class="btn-secondary">Instagram</a>
+  </div>
+  <div style="margin-top:60px; display:flex; justify-content:center; gap:40px; position:relative; flex-wrap:wrap;" class="reveal">
+    <div style="text-align:center">
+      <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--gold); letter-spacing:0.14em; margin-bottom:6px">PHONE</div>
+      <div style="font-size:15px; color:var(--text)">9031870784</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--gold); letter-spacing:0.14em; margin-bottom:6px">INSTAGRAM</div>
+      <div style="font-size:15px;"><a href="https://www.instagram.com/savecapitalindia01" target="_blank" rel="noopener" style="color:var(--gold-light);text-decoration:none">@savecapitalindia01</a></div>
+    </div>
+    <div style="text-align:center; max-width:300px">
+      <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--gold); letter-spacing:0.14em; margin-bottom:6px">ADDRESS</div>
+      <div style="font-size:14px; color:var(--text); line-height:1.7">3rd Floor A, R.K Complex, Near Lalpur Police Station, Income Tax Colony, New Barhi Toli, Ranchi – 834001, Jharkhand</div>
+    </div>
+    <div style="text-align:center">
+      <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--gold); letter-spacing:0.14em; margin-bottom:6px">HOURS</div>
+      <div style="font-size:15px; color:var(--text)">Opens 9 AM (Working Days)</div>
+    </div>
+  </div>
+</section>
+<!-- CONTACT DETAILS SECTION -->
+<section style="background:#0d1118; padding:80px 60px;">
+  <div style="max-width:1100px; margin:auto;">
+    
+    <h2 style="color:#c9a84c; margin-bottom:30px;">Contact & Location Details</h2>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+
+      <div style="background:#161d28; padding:20px; border-radius:10px;">
+        <strong>Address</strong><br>
+        3rd Floor A, R.K Complex, Police Station, Near Lalpur,<br>
+        Income Tax Colony, New Barhi Toli
+      </div>
+
+      <div style="background:#161d28; padding:20px; border-radius:10px;">
+        <strong>City / State</strong><br>
+        Ranchi – 834001 (Jharkhand), India
+      </div>
+
+      <div style="background:#161d28; padding:20px; border-radius:10px;">
+        <strong>Mobile Number</strong><br>
+        <a href="tel:+919031870784" style="color:#c9a84c;">9031870784</a>
+      </div>
+
+      <div style="background:#161d28; padding:20px; border-radius:10px;">
+        <strong>Website</strong><br>
+        <a href="https://www.instagram.com/savecapitalindia01" target="_blank" rel="noopener" style="color:#c9a84c;">
+          Instagram Profile
+        </a>
+      </div>
+
+    </div>
+
+    <!-- CALL BUTTON -->
+    <div style="margin-top:30px;">
+      <a href="tel:+919031870784" 
+         style="display:block; text-align:center; background:#c9a84c; color:#000; padding:15px; border-radius:10px; font-weight:bold;">
+         📞 Call Save Capital India – Best Trading Class In Ranchi
+      </a>
+    </div>
+
+    <!-- GOOGLE MAP -->
+    <div class="map-embed">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3662.4604280212334!2d85.33571979999999!3d23.3715551!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f4e1fb2edb5d93%3A0xa763f2f14e8a67e8!2sSave%20Capital%20India%20-%20Best%20Trading%20class%20in%20Ranchi!5e0!3m2!1sen!2sin!4v1775631142828!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Save Capital India on Google Maps"></iframe>
+    </div>
+
+  </div>
+</section>
+
+
+<a class="whatsapp-float" href="https://wa.me/919031870784" target="_blank" rel="noopener" aria-label="Chat on WhatsApp at 9031870784">
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M16.02 4C9.4 4 4.02 9.35 4.02 15.93c0 2.1.55 4.15 1.61 5.95L4 28l6.29-1.63a12.08 12.08 0 0 0 5.73 1.46C22.63 27.83 28 22.48 28 15.91 28 9.35 22.63 4 16.02 4zm0 21.8c-1.8 0-3.56-.48-5.1-1.39l-.36-.21-3.73.97.99-3.62-.24-.37a9.8 9.8 0 0 1-1.52-5.25c0-5.46 4.47-9.9 9.96-9.9 5.5 0 9.96 4.44 9.96 9.88 0 5.46-4.46 9.89-9.96 9.89zm5.46-7.39c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.46-.88-.78-1.48-1.75-1.65-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.11 3.21 5.1 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+  </svg>
+  <span class="wa-tooltip" aria-hidden="true">WhatsApp: 9031870784</span>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; letter-spacing:0.08em; color:var(--text)">SAVE CAPITAL INDIA</div>
+      <p>Ranchi's best trading class. Building disciplined, consistent, and profitable market participants. Located at R.K Complex, Lalpur, Ranchi – 834001, Jharkhand.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#programs">View Programs</a></li>
+        <li><a href="#results">Student Results</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Institute</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#mentors">Mentor</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://wa.me/919031870784" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="tel:+919031870784">Call: 9031870784</a></li>
+        <li><a href="https://www.instagram.com/savecapitalindia01" target="_blank" rel="noopener">Instagram (@savecapitalindia01)</a></li>
+        <li><a href="https://youtube.com/@savecapitalindia6291" target="_blank" rel="noopener">YouTube (@savecapitalindia6291)</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61585181186996" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Save Capital India – Best Trading Class In Ranchi. All rights reserved.</span>
+    <span style="color:var(--text-muted); font-size:10px">Trading involves risk. Past performance is not indicative of future results.</span>
+  </div>
+</footer>
+
+<script>
+// --- MARQUEE ---
+const words = [
+  'Technical Analysis','Options Strategies','Risk Management',
+  'Live Market Training','Algo Trading','Portfolio Management',
+  'Derivatives','Price Action','Market Psychology','Systematic Trading'
+];
+
+function buildMarquee() {
+  const m = document.getElementById('marquee');
+  const items = [...words, ...words].map(w =>
+    `<span class="marquee-item">${w}</span><span class="marquee-dot">◆</span>`
+  ).join('');
+  m.innerHTML = items;
+}
+buildMarquee();
+
+// --- SCROLL REVEAL ---
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// --- TICKER: HIDE FALLBACK WHEN WIDGET LOADS ---
+const tickerWrap = document.querySelector('.ticker-wrap');
+if (tickerWrap) {
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries += 1;
+    const iframe = tickerWrap.querySelector('iframe');
+    if (iframe && iframe.getAttribute('src')) {
+      tickerWrap.dataset.widgetReady = 'true';
+      clearInterval(timer);
+    }
+    if (tries > 20) clearInterval(timer);
+  }, 250);
+}
+
+// --- REVIEWS SLIDER ---
+const reviewsTrack = document.getElementById('reviewsTrack');
+const reviewsPrev = document.getElementById('reviewsPrev');
+const reviewsNext = document.getElementById('reviewsNext');
+
+function reviewsStepPx() {
+  if (!reviewsTrack) return 320;
+  const first = reviewsTrack.querySelector('.review-item');
+  if (!first) return 320;
+  const rect = first.getBoundingClientRect();
+  return Math.max(240, Math.round(rect.width * 0.85));
+}
+
+if (reviewsTrack && reviewsPrev && reviewsNext) {
+  reviewsPrev.addEventListener('click', () => {
+    reviewsTrack.scrollBy({ left: -reviewsStepPx(), behavior: 'smooth' });
+  });
+  reviewsNext.addEventListener('click', () => {
+    reviewsTrack.scrollBy({ left: reviewsStepPx(), behavior: 'smooth' });
+  });
+}
+
+// --- INSTAGRAM REELS SLIDER ---
+const igReelsTrack = document.getElementById('igReelsTrack');
+const igPrev = document.getElementById('igPrev');
+const igNext = document.getElementById('igNext');
+
+function igStepPx() {
+  if (!igReelsTrack) return 280;
+  const first = igReelsTrack.querySelector('.ig-reel-item');
+  if (!first) return 280;
+  const rect = first.getBoundingClientRect();
+  return Math.max(220, Math.round(rect.width * 0.85));
+}
+
+if (igReelsTrack && igPrev && igNext) {
+  igPrev.addEventListener('click', () => {
+    igReelsTrack.scrollBy({ left: -igStepPx(), behavior: 'smooth' });
+  });
+  igNext.addEventListener('click', () => {
+    igReelsTrack.scrollBy({ left: igStepPx(), behavior: 'smooth' });
+  });
+}
+
+// --- NAV SHRINK ON SCROLL ---
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 80) {
+    nav.style.padding = '12px 60px';
+  } else {
+    nav.style.padding = '18px 60px';
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
